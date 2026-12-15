@@ -1,0 +1,134 @@
+/*
+Model tables:
+  oee_daily: one row per date and period
+  downtime_events: one row per source event
+  DimDate and DimPeriod: conformed dimensions
+
+Percentage values are decimal fractions (0.82 = 82%).
+*/
+
+Good Units =
+SUM ( oee_daily[good_quantity] )
+
+Total Units =
+SUM ( oee_daily[total_quantity] )
+
+Rejected Units =
+VAR TotalValue = [Total Units]
+VAR GoodValue = [Good Units]
+RETURN
+    IF (
+        ISBLANK ( TotalValue ) || ISBLANK ( GoodValue ),
+        BLANK (),
+        TotalValue - GoodValue
+    )
+
+Reject Rate =
+DIVIDE ( [Rejected Units], [Total Units] )
+
+Source OEE % (Planned-Time Weighted) =
+VAR RowsWithPlannedTime =
+    FILTER (
+        oee_daily,
+        NOT ISBLANK ( oee_daily[oee_pct] )
+            && NOT ISBLANK ( oee_daily[planned_time_seconds] )
+            && oee_daily[planned_time_seconds] > 0
+    )
+RETURN
+    DIVIDE (
+        SUMX (
+            RowsWithPlannedTime,
+            oee_daily[oee_pct] * oee_daily[planned_time_seconds]
+        ),
+        SUMX ( RowsWithPlannedTime, oee_daily[planned_time_seconds] )
+    )
+
+Availability % (Planned-Time Weighted) =
+VAR RowsWithPlannedTime =
+    FILTER (
+        oee_daily,
+        NOT ISBLANK ( oee_daily[availability_pct] )
+            && NOT ISBLANK ( oee_daily[planned_time_seconds] )
+            && oee_daily[planned_time_seconds] > 0
+    )
+RETURN
+    DIVIDE (
+        SUMX (
+            RowsWithPlannedTime,
+            oee_daily[availability_pct] * oee_daily[planned_time_seconds]
+        ),
+        SUMX ( RowsWithPlannedTime, oee_daily[planned_time_seconds] )
+    )
+
+Performance % (Planned-Time Weighted) =
+VAR RowsWithPlannedTime =
+    FILTER (
+        oee_daily,
+        NOT ISBLANK ( oee_daily[performance_pct] )
+            && NOT ISBLANK ( oee_daily[planned_time_seconds] )
+            && oee_daily[planned_time_seconds] > 0
+    )
+RETURN
+    DIVIDE (
+        SUMX (
+            RowsWithPlannedTime,
+            oee_daily[performance_pct] * oee_daily[planned_time_seconds]
+        ),
+        SUMX ( RowsWithPlannedTime, oee_daily[planned_time_seconds] )
+    )
+
+Quality % (Planned-Time Weighted) =
+VAR RowsWithPlannedTime =
+    FILTER (
+        oee_daily,
+        NOT ISBLANK ( oee_daily[quality_pct] )
+            && NOT ISBLANK ( oee_daily[planned_time_seconds] )
+            && oee_daily[planned_time_seconds] > 0
+    )
+RETURN
+    DIVIDE (
+        SUMX (
+            RowsWithPlannedTime,
+            oee_daily[quality_pct] * oee_daily[planned_time_seconds]
+        ),
+        SUMX ( RowsWithPlannedTime, oee_daily[planned_time_seconds] )
+    )
+
+Downtime Minutes =
+SUM ( downtime_events[duration_minutes] )
+
+Unplanned Downtime Minutes =
+CALCULATE (
+    [Downtime Minutes],
+    FILTER (
+        downtime_events,
+        LOWER ( TRIM ( downtime_events[stop_type] ) ) = "unplanned"
+    )
+)
+
+Downtime Events =
+COUNTROWS ( downtime_events )
+
+Average Downtime Event Minutes =
+DIVIDE ( [Downtime Minutes], [Downtime Events] )
+
+/*
+Create a separate Cost Assumptions table with numeric columns:
+  [Downtime Cost per Hour]
+  [Scrap Cost per Unit]
+Leave values blank until supported by an approved source. These measures are
+scenario estimates and must not be presented as observed dataset costs.
+*/
+Scenario Downtime Cost =
+VAR Rate = SELECTEDVALUE ( 'Cost Assumptions'[Downtime Cost per Hour] )
+RETURN
+    IF (
+        ISBLANK ( Rate ),
+        BLANK (),
+        DIVIDE ( [Downtime Minutes], 60 ) * Rate
+    )
+
+Scenario Scrap Cost =
+VAR Rate = SELECTEDVALUE ( 'Cost Assumptions'[Scrap Cost per Unit] )
+RETURN
+    IF ( ISBLANK ( Rate ), BLANK (), [Rejected Units] * Rate )

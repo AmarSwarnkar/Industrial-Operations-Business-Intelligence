@@ -1,0 +1,11 @@
+# Source data is licensed separately and must not be overwritten or committed.
+/data/raw/*.csv
+/data/processed/
+
+# Power BI Desktop artifacts may contain imported data.
+*.pbix
+*.pbit
+*.bak
+
+__pycache__/
+*.py[cod]

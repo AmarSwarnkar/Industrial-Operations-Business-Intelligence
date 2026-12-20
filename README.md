@@ -1,168 +1,168 @@
 # Integrated Retail Analytics for Store Optimization
 
-An end-to-end retail analytics and business intelligence project combining exploratory data analysis, statistical analysis, machine learning, sales forecasting, anomaly detection, store segmentation, and interactive dashboard development.
+<p align="center">
+  <strong>An end-to-end retail analytics and business intelligence application</strong><br/>
+  Turning historical retail data into forecasts, anomaly insights, store segments, and actionable business recommendations.
+</p>
 
-## Project Overview
+<p align="center">
+  <a href="https://industrial-operations-business-intelligence-rikd7jy28iggwpxj5z.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Dashboard-Open%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open live Streamlit dashboard"></a>
+  <a href="https://github.com/AmarSwarnkar/Industrial-Operations-Business-Intelligence"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub repository"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Streamlit-Deployed-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit deployed">
+</p>
 
-Retail businesses generate large volumes of sales data across stores, departments, promotional periods, and economic conditions.
+> **Live deployment:** The dashboard has been deployed on Streamlit Community Cloud. Open the [live application](https://industrial-operations-business-intelligence-rikd7jy28iggwpxj5z.streamlit.app/). Viewer access is subject to the app's current Streamlit sharing permissions; if prompted to sign in, the deployment owner must enable public sharing.
 
-This project develops an analytical platform to investigate historical retail performance, identify sales patterns, forecast sales, detect unusual observations, and segment stores based on their characteristics and business behavior.
+---
 
-It also includes a multipage Streamlit dashboard that communicates analytical findings through interactive visualizations, performance indicators, and business recommendations.
+## Project at a Glance
 
-## Business Objectives
+Retail businesses need to understand how sales behave across stores, departments, holidays, and changing economic conditions. This project builds an analytical workflow and an interactive dashboard to explore those questions.
 
-- Analyze historical sales performance across stores and departments.
-- Understand weekly, seasonal, and holiday-related sales patterns.
-- Investigate relationships between sales and external economic indicators.
-- Develop and evaluate machine learning forecasting models.
-- Identify unusual sales observations using anomaly detection.
-- Segment stores using structural and behavioral characteristics.
-- Translate analytical findings into business recommendations.
+The solution combines data preparation, exploratory and statistical analysis, feature engineering, machine learning forecasting, anomaly detection, store segmentation, and business recommendations.
+
+| Project component | Implementation |
+|---|---|
+| Business domain | Retail analytics and store performance |
+| Data scale | 421,570 sales records |
+| Coverage | 45 stores, 81 departments, 143 weeks |
+| Analysis period | February 2010 – October 2012 |
+| Forecasting model | Tuned XGBoost Regressor |
+| Additional methods | IQR, Isolation Forest, K-Means clustering |
+| Interactive application | Four-page Streamlit dashboard |
+| Deployment | Streamlit Community Cloud |
+
+## Explore the Live Dashboard
+
+**[Launch the Streamlit application](https://industrial-operations-business-intelligence-rikd7jy28iggwpxj5z.streamlit.app/)**
+
+The dashboard is organized into four analytical views:
+
+| Dashboard page | What it covers |
+|---|---|
+| **Executive Overview** | Business KPIs, dataset overview, forecasting performance, and headline findings |
+| **Forecasting Analysis** | Actual vs. predicted sales, model evaluation, forecast errors, and department-level analysis |
+| **Anomaly Detection** | Unusual sales observations identified using statistical and machine-learning approaches |
+| **Store Segmentation** | Structural and behavioral store groups, cluster profiles, and comparative insights |
+
+## Business Questions Addressed
+
+- How do weekly sales vary across stores, departments, and time?
+- How do holiday periods compare with non-holiday periods?
+- How are sales patterns associated with external indicators such as temperature, fuel price, CPI, and unemployment?
+- How accurately can weekly sales be forecast using historical and engineered features?
+- Which observations exhibit unusual sales behavior and merit further investigation?
+- Can stores be grouped by structural characteristics and sales behavior?
+- How can analytical findings inform store-level business decisions?
 
 ## Dataset Overview
 
-The project uses three primary datasets:
+The analysis uses three source datasets:
 
-| Dataset | Rows | Columns |
-|---|---:|---:|
-| Sales | 421,570 | 5 |
-| Stores | 45 | 3 |
-| Features | 8,190 | 12 |
+| Dataset | Rows | Columns | Main information |
+|---|---:|---:|---|
+| Sales | 421,570 | 5 | Store, department, date, weekly sales, holiday flag |
+| Stores | 45 | 3 | Store identifier, store type, store size |
+| Features | 8,190 | 12 | Temperature, fuel price, markdowns, CPI, unemployment, holiday flag |
 
-The data covers 45 stores, 81 departments, and 143 weeks, from February 2010 to October 2012.
-
-### Dataset attributes
-
-- **Sales:** Store, Department, Date, Weekly Sales, IsHoliday.
-- **Stores:** Store, Type, Size.
-- **Features:** Temperature, Fuel Price, MarkDown variables, CPI, Unemployment, IsHoliday.
+The integrated data covers **45 stores**, **81 departments**, and **143 weeks** from February 2010 to October 2012.
 
 ## Technical Stack
 
-| Category | Technologies |
+| Area | Tools and methods |
 |---|---|
-| Programming Language | Python |
-| Data Manipulation | Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn, Plotly |
-| Machine Learning | Scikit-learn, XGBoost |
-| Statistical Analysis | Hypothesis Testing |
-| Forecasting | Machine Learning Regression |
-| Anomaly Detection | IQR, Isolation Forest |
-| Store Segmentation | Clustering and Behavioral Analysis |
-| Data Storage | CSV, Parquet, JSON |
-| Interactive Dashboard | Streamlit |
-| Development Environment | Jupyter Notebook |
+| Programming | Python |
+| Data manipulation | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn, Plotly |
+| Statistical analysis | Hypothesis testing and descriptive statistics |
+| Machine learning | Scikit-learn, XGBoost |
+| Forecasting | Regression, lag features, rolling statistics, model comparison and tuning |
+| Anomaly detection | Interquartile Range (IQR), Isolation Forest |
+| Segmentation | K-Means clustering, feature-based store profiling |
+| Data formats | CSV, Parquet, JSON |
+| Interactive application | Streamlit |
+| Development | Jupyter Notebook, Git, GitHub |
 
 ## Analytical Workflow
 
-### 1. Data Preparation and Integration
-- Inspected source datasets and their schemas.
-- Evaluated data quality and consistency.
-- Integrated sales, store, and external feature information.
-- Prepared analytical datasets for subsequent stages.
+1. **Data understanding and quality checks** — inspected source schemas, data types, coverage, and consistency.
+2. **Data integration and preparation** — combined sales, store, and external-feature data for analysis.
+3. **Exploratory data analysis** — studied sales trends, store and department performance, holiday patterns, and external variables.
+4. **Feature engineering** — prepared time-based, lag, and rolling statistical features for forecasting and downstream analysis.
+5. **Statistical analysis** — investigated business hypotheses and interpreted observed group differences.
+6. **Sales forecasting** — compared models, tuned an XGBoost regressor, and evaluated its test-set performance.
+7. **Anomaly detection** — combined IQR and Isolation Forest results to flag unusual observations for review.
+8. **Store segmentation** — developed structural and behavioral groupings and examined their profiles.
+9. **Business recommendations** — translated analytical outputs into decision-support insights.
+10. **Dashboard development and deployment** — presented the results through a multi-page Streamlit application.
 
-### 2. Exploratory Data Analysis
-- Examined sales distributions and trends.
-- Investigated store- and department-level performance.
-- Explored holiday-related sales behavior.
-- Studied relationships between economic indicators and sales.
+## Forecasting Results
 
-### 3. Feature Engineering
-- Prepared forecasting-ready datasets.
-- Developed analytical features for machine learning.
-- Organized processed datasets for downstream modeling.
+The final tuned XGBoost model was evaluated on **64,146 test observations** using a one-week-ahead rolling forecasting protocol.
 
-### 4. Statistical Analysis
-- Investigated business hypotheses using statistical methods.
-- Examined differences in sales behavior across relevant groups.
-- Interpreted findings in the context of retail operations.
-
-### 5. Sales Forecasting
-- Developed and evaluated machine learning forecasting models.
-- Performed model comparison and hyperparameter tuning.
-- Evaluated the final tuned XGBoost model using test-set metrics.
-
-### 6. Anomaly Detection
-- Applied the Interquartile Range (IQR) method.
-- Used Isolation Forest for machine learning-based anomaly detection.
-- Combined anomaly findings for further investigation.
-
-Anomalies represent unusual observations and should not automatically be interpreted as data errors or fraudulent activity.
-
-### 7. Store Segmentation
-
-Two complementary segmentation approaches were developed:
-
-**Structural Segmentation**
-- Groups stores using structural characteristics and sales-related features.
-- Identifies four structural clusters.
-
-**Behavioral Segmentation**
-- Groups stores using sales efficiency, variability, holiday response, and historical trends.
-- Identifies two behavioral clusters.
-
-### 8. Business Recommendations
-
-Integrated analytical findings into business recommendations to support retail performance evaluation and store-level decision-making.
-
-## Model Performance
-
-The final tuned XGBoost forecasting model achieved the following reported test-set results:
-
-| Evaluation Metric | Result |
+| Metric | Tuned XGBoost test result |
 |---|---:|
-| Mean Absolute Error (MAE) | 1,211.13 |
-| Root Mean Squared Error (RMSE) | 2,555.43 |
-| R² Score | 0.9866 |
-| Weighted Absolute Percentage Error (WAPE) | 7.54% |
+| Mean Absolute Error (MAE) | **1,211.13** |
+| Root Mean Squared Error (RMSE) | **2,555.43** |
+| R² | **0.9866** |
+| Weighted Absolute Percentage Error (WAPE) | **7.54%** |
 
-These results represent the reported evaluation performance on this project's test set. They should be interpreted in the context of the forecasting target and validation methodology.
+Against the project's evaluated baseline, the tuned model reduced MAE by approximately **22.45%** and WAPE by approximately **22.45%**.
 
-## Key Analytical Findings
+**Evaluation context:** This is a one-week-ahead rolling forecast. Actual sales from the preceding week are assumed to be available when producing the next week's forecast. These results should not be interpreted as performance for a fixed-origin, multi-week forecast.
 
-| Finding | Result |
+## Selected Findings
+
+| Analysis | Result |
 |---|---:|
-| Sales Observations | 421,570 |
-| Stores | 45 |
-| Departments | 81 |
-| Analysis Period | 143 weeks |
-| Observed Holiday Sales Uplift | 7.13% |
-| Combined Anomalies Detected | 21,602 |
-| Structural Store Clusters | 4 |
-| Behavioral Store Clusters | 2 |
+| Observed holiday sales uplift | **7.13%** |
+| Combined anomaly detections | **21,602** |
+| Structural store clusters | **4** |
+| Behavioral store clusters | **2** |
 
-**Interpretation notes:**
+### Store segmentation visual
 
-- The 7.13% holiday uplift represents an observed association between holiday and non-holiday weekly sales, not proof of a causal holiday effect.
-- The 21,602 anomaly detections represent unusual observations identified through the combined detection approach, not confirmed errors.
-- Forecasting performance is specific to the evaluation methodology used in this project.
+The following figures are generated by the project's structural and behavioral segmentation workflows.
 
-## Interactive Streamlit Dashboard
+<p align="center">
+  <img src="outputs/store_segmentation/charts/store_segmentation_pca.png" alt="Structural store segmentation PCA visualization" width="85%">
+  <br><em>Structural store segmentation — PCA projection of store clusters.</em>
+</p>
 
-The project includes four interactive dashboard sections:
+<p align="center">
+  <img src="outputs/behavioral_store_segmentation/charts/behavioral_store_segmentation_pca.png" alt="Behavioral store segmentation PCA visualization" width="85%">
+  <br><em>Behavioral store segmentation — PCA projection of behavioral clusters.</em>
+</p>
 
-1. **Executive Overview** — Dataset summary, key performance indicators, forecasting results, and business findings.
-2. **Forecasting Analysis** — Model evaluation, prediction accuracy, forecast errors, and department-level analysis.
-3. **Anomaly Detection** — Unusual sales observations identified through IQR and Isolation Forest.
-4. **Store Segmentation** — Structural and behavioral store segmentation insights.
+**Interpretation and limitations**
+
+- The 7.13% holiday uplift is an observed association, not evidence that holidays caused the increase.
+- The 21,602 anomaly detections are unusual observations flagged by the methods; they are not confirmed data errors, fraud, or operational incidents.
+- Cluster assignments depend on the selected features and clustering method. They are exploratory groupings, not definitive business categories.
+- Forecasting metrics are specific to the stated test split and rolling evaluation protocol.
 
 ## Repository Structure
 
+The project files are organized at the repository root:
+
 ```text
-Integrated-Retail-Analytics/
+Industrial-Operations-Business-Intelligence/
 │
 ├── app.py
 ├── requirements.txt
 ├── requirements-full.txt
 ├── .gitignore
-│
 ├── Integrated Retail Analytics for Store Optimization.ipynb
 │
 ├── Dataset/
 │   ├── Features data set.csv
 │   ├── sales data-set.csv
-│   └── stores data-set.csv
+│   ├── stores data-set.csv
+│   └── retail_project/
+│       ├── Features data set.csv
+│       ├── sales data-set.csv
+│       └── stores data-set.csv
 │
 ├── data/
 │   └── processed/
@@ -184,103 +184,87 @@ Integrated-Retail-Analytics/
 │   └── 4_Store_Segmentation.py
 │
 ├── python_files/
-│   └── Analysis and modeling scripts
+│   └── Analysis, modeling, validation, and image-generation scripts
 │
-├── utils/
-│   ├── __init__.py
-│   └── data_loader.py
-│
-└── images/
+└── utils/
+    ├── __init__.py
+    └── data_loader.py
 ```
 
-## Installation and Local Execution
+## Run the Dashboard Locally
 
 ### Prerequisites
-- Python 3.11 recommended.
-- Git.
-- pip.
+
+- Python 3.11 recommended
+- Git
+- pip
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AmarSwarnkar/Industrial-Operations-Business-Intelligence.git
+cd Industrial-Operations-Business-Intelligence
 ```
 
-### 2. Navigate to the project directory
+### 2. Create and activate a virtual environment
 
-```bash
-cd Industrial-Operations-Business-Intelligence/Integrated-Retail-Analytics
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows:
+**Windows PowerShell**
 
 ```powershell
-.venv\Scripts\Activate.ps1
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-On Linux/macOS:
+**Linux / macOS**
 
 ```bash
+python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 4. Install dependencies
+### 3. Install dashboard dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 5. Launch the dashboard
+### 4. Start the application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed by Streamlit.
+Streamlit will display a local address in the terminal, usually `http://localhost:8501`.
+
+> The dashboard reads prepared Parquet and JSON artifacts from the repository's `data/` and `outputs/` directories. Keep the repository's expected artifact structure intact when running it locally.
 
 ## Skills Demonstrated
 
-- Data cleaning and preprocessing.
-- Exploratory data analysis.
-- Data integration and feature engineering.
-- Statistical hypothesis testing.
-- Machine learning model development.
-- Regression model evaluation.
-- Hyperparameter tuning.
-- Sales forecasting.
-- Anomaly detection.
-- Clustering and segmentation.
-- Business intelligence and data visualization.
-- Interactive dashboard development.
-- Analytical reporting and business recommendations.
-- Python project organization and GitHub version control.
+- Python-based data analysis and preprocessing
+- Multi-source data integration
+- Exploratory data analysis and visualization
+- Statistical hypothesis testing
+- Feature engineering for time-dependent data
+- Regression modeling and hyperparameter tuning
+- Forecast evaluation using MAE, RMSE, R², and WAPE
+- Anomaly detection using statistical and machine-learning methods
+- K-Means clustering and segment profiling
+- Business interpretation and analytical storytelling
+- Streamlit dashboard development and cloud deployment
+- Reproducible project organization and Git/GitHub version control
 
-## Learning Outcomes
+## About the Author
 
-Through this project, I developed practical experience in:
+**Amar Swarnkar**  
+Aspiring Data Scientist | Machine Learning | Business Intelligence
 
-- Building an end-to-end analytical workflow.
-- Understanding the relationship between data preparation and model performance.
-- Comparing machine learning approaches for forecasting.
-- Evaluating models using multiple regression metrics.
-- Combining statistical and machine learning approaches for anomaly detection.
-- Applying segmentation techniques to retail business problems.
-- Communicating technical findings through an interactive dashboard.
+I build data-driven projects that connect analytical methods with practical business questions. This project demonstrates an end-to-end workflow—from raw retail datasets and model evaluation to an interactive, deployed business intelligence application.
 
-## Author
-
-**Amar Swarnkar**
-
-Data Science | Machine Learning | Business Intelligence
-
-GitHub: [AmarSwarnkar](https://github.com/AmarSwarnkar)
+- **GitHub:** [AmarSwarnkar](https://github.com/AmarSwarnkar)
+- **Project repository:** [Industrial Operations Business Intelligence](https://github.com/AmarSwarnkar/Industrial-Operations-Business-Intelligence)
+- **Live dashboard:** [Open the Streamlit app](https://industrial-operations-business-intelligence-rikd7jy28iggwpxj5z.streamlit.app/)
 
 ---
 
-*This project was developed as part of practical data science and business analytics learning.*
+*Developed as an applied data science and business analytics project.*

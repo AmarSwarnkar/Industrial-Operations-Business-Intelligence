@@ -1,0 +1,39 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "model": "Naive Baseline Forecasting",
+    "forecasting_method": "Next week's sales equal the previous week's actual sales.",
+    "prediction_formula": "Predicted Weekly Sales = Lag_1",
+    "evaluation_metrics": {
+        "Train": {
+            "MAE": 2298.1584543656595,
+            "RMSE": 8291.116803211768,
+            "R2": 0.870261557223128,
+            "WAPE_Percent": 14.08207464836255,
+            "Mean_Forecast_Bias": 12.99865986991461,
+            "Observations": 287196
+        },
+        "Validation": {
+            "MAE": 1925.3800956875507,
+            "RMSE": 4403.831101946964,
+            "R2": 0.9610025799823192,
+            "WAPE_Percent": 12.196574734426122,
+            "Mean_Forecast_Bias": -30.711335394629778,
+            "Observations": 61450
+        },
+        "Test": {
+            "MAE": 1561.820298693605,
+            "RMSE": 3501.175226317527,
+            "R2": 0.9749107288329523,
+            "WAPE_Percent": 9.727620850811364,
+            "Mean_Forecast_Bias": 37.12380226358621,
+            "Observations": 64146
+        }
+    },
+    "interpretation": {
+        "MAE": "Average absolute prediction error in sales units.",
+        "RMSE": "Root mean squared prediction error. Penalizes large errors more heavily.",
+        "R2": "Coefficient of determination.",
+        "WAPE_Percent": "Weighted absolute percentage error.",
+        "Mean_Forecast_Bias": "Positive indicates overprediction; negative indicates underprediction."
+    }
+}

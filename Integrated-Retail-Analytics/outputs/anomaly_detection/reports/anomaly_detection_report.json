@@ -1,0 +1,54 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "analysis": "Retail Sales Anomaly Detection",
+    "dataset": {
+        "observations": 421570,
+        "stores": 45,
+        "departments": 81,
+        "start_date": "2010-02-05",
+        "end_date": "2012-10-26"
+    },
+    "iqr_method": {
+        "method": "Store-Department Group-wise IQR",
+        "lower_threshold": "Q1 - 1.5 * IQR",
+        "upper_threshold": "Q3 + 1.5 * IQR",
+        "anomalies_detected": 18056,
+        "anomaly_percentage": 4.28303721801836
+    },
+    "isolation_forest": {
+        "contamination_parameter": 0.01,
+        "estimators": 200,
+        "features": [
+            "Weekly_Sales",
+            "Lag_1",
+            "Lag_2",
+            "Rolling_Mean_4",
+            "Rolling_Std_4",
+            "WeekOfYear",
+            "IsHoliday",
+            "Size"
+        ],
+        "training_sample_size": 100000,
+        "scored_observations": 397770,
+        "anomalies_detected": 4047,
+        "anomaly_percentage": 0.9599829209858387
+    },
+    "method_comparison": {
+        "detected_by_both": 501,
+        "detected_by_either": 21602,
+        "both_method_percentage": 0.11884147353938847
+    },
+    "negative_sales_observations": 1285,
+    "interpretation_limitations": [
+        "Detected anomalies are statistical flags, not confirmed business errors.",
+        "IQR thresholds are calculated separately for each Store-Department series.",
+        "IQR uses the full historical series and does not account explicitly for seasonality or trend.",
+        "Isolation Forest contamination is a user-selected operational threshold, not an estimated true anomaly prevalence.",
+        "Isolation Forest is fitted on a reproducible random sample and scores all eligible observations.",
+        "Rows with missing required historical features are not scored by Isolation Forest.",
+        "Negative sales may represent returns or accounting adjustments and are retained.",
+        "Anomalies require business review before corrective action."
+    ],
+    "test_set_used": false,
+    "execution_time_seconds": 30.83
+}

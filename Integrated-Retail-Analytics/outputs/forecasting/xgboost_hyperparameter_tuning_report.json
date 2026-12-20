@@ -1,0 +1,164 @@
+{
+    "phase": "Phase 10 - XGBoost Hyperparameter Tuning",
+    "selection_method": "Lowest validation WAPE, with MAE as secondary metric",
+    "forecasting_objective": "One-week-ahead retail sales forecasting",
+    "training_observations": 287196,
+    "validation_observations": 61450,
+    "configurations_tested": 6,
+    "best_configuration": {
+        "name": "Deeper_Trees",
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 5,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.5
+    },
+    "best_validation_metrics": {
+        "MAE": 1422.5512054267533,
+        "RMSE": 3013.3409075851837,
+        "R2": 0.9817412474477931,
+        "WAPE_Percent": 9.011338662243142,
+        "Mean_Forecast_Bias": 20.40714085154405,
+        "Observations": 61450
+    },
+    "all_experiment_results": [
+        {
+            "configuration": "Deeper_Trees",
+            "parameters": {
+                "n_estimators": 600,
+                "learning_rate": 0.05,
+                "max_depth": 10,
+                "min_child_weight": 5,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_alpha": 0.1,
+                "reg_lambda": 1.5
+            },
+            "metrics": {
+                "MAE": 1422.5512054267533,
+                "RMSE": 3013.3409075851837,
+                "R2": 0.9817412474477931,
+                "WAPE_Percent": 9.011338662243142,
+                "Mean_Forecast_Bias": 20.40714085154405,
+                "Observations": 61450
+            },
+            "training_time_seconds": 20.556054830551147
+        },
+        {
+            "configuration": "Original_Benchmark",
+            "parameters": {
+                "n_estimators": 700,
+                "learning_rate": 0.05,
+                "max_depth": 8,
+                "min_child_weight": 5,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_alpha": 0.1,
+                "reg_lambda": 1.5
+            },
+            "metrics": {
+                "MAE": 1455.5429536234697,
+                "RMSE": 3064.7362640300157,
+                "R2": 0.9811130955727507,
+                "WAPE_Percent": 9.220329252477027,
+                "Mean_Forecast_Bias": 30.34138820791779,
+                "Observations": 61450
+            },
+            "training_time_seconds": 16.47631311416626
+        },
+        {
+            "configuration": "Lower_Learning_Rate",
+            "parameters": {
+                "n_estimators": 1000,
+                "learning_rate": 0.03,
+                "max_depth": 8,
+                "min_child_weight": 5,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_alpha": 0.1,
+                "reg_lambda": 1.5
+            },
+            "metrics": {
+                "MAE": 1456.907279861457,
+                "RMSE": 3079.6029846745455,
+                "R2": 0.9809294142765277,
+                "WAPE_Percent": 9.228971757386088,
+                "Mean_Forecast_Bias": 33.409083572166466,
+                "Observations": 61450
+            },
+            "training_time_seconds": 26.916115045547485
+        },
+        {
+            "configuration": "Higher_Regularization",
+            "parameters": {
+                "n_estimators": 800,
+                "learning_rate": 0.05,
+                "max_depth": 8,
+                "min_child_weight": 10,
+                "subsample": 0.8,
+                "colsample_bytree": 0.8,
+                "reg_alpha": 0.5,
+                "reg_lambda": 3.0
+            },
+            "metrics": {
+                "MAE": 1462.7794665488002,
+                "RMSE": 3052.174774776848,
+                "R2": 0.9812676024673137,
+                "WAPE_Percent": 9.266169900219678,
+                "Mean_Forecast_Bias": 33.14984271188648,
+                "Observations": 61450
+            },
+            "training_time_seconds": 19.751532793045044
+        },
+        {
+            "configuration": "Balanced_Configuration",
+            "parameters": {
+                "n_estimators": 800,
+                "learning_rate": 0.04,
+                "max_depth": 7,
+                "min_child_weight": 7,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_alpha": 0.2,
+                "reg_lambda": 2.0
+            },
+            "metrics": {
+                "MAE": 1481.196464266331,
+                "RMSE": 3097.8681311518594,
+                "R2": 0.9807025278834274,
+                "WAPE_Percent": 9.382834806861576,
+                "Mean_Forecast_Bias": 31.193596451359916,
+                "Observations": 61450
+            },
+            "training_time_seconds": 17.728190422058105
+        },
+        {
+            "configuration": "Shallower_Trees",
+            "parameters": {
+                "n_estimators": 900,
+                "learning_rate": 0.05,
+                "max_depth": 6,
+                "min_child_weight": 5,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_alpha": 0.1,
+                "reg_lambda": 1.5
+            },
+            "metrics": {
+                "MAE": 1505.8788185749816,
+                "RMSE": 3129.906184834766,
+                "R2": 0.9803013162113672,
+                "WAPE_Percent": 9.53918844306689,
+                "Mean_Forecast_Bias": 30.10829352817314,
+                "Observations": 61450
+            },
+            "training_time_seconds": 14.543087482452393
+        }
+    ],
+    "test_set_evaluated": false,
+    "model_path": "E:\\Integrated Retail Analytics for Store Optimization\\models\\xgboost_tuned_model.joblib",
+    "validation_predictions_path": "E:\\Integrated Retail Analytics for Store Optimization\\outputs\\forecasting\\predictions\\xgboost_tuned_validation_predictions.parquet"
+}

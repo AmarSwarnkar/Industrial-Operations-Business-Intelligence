@@ -1,0 +1,3 @@
+Behavioral_Cluster,Total_Sales,Average_Weekly_Sales,Median_Weekly_Sales,Weekly_Sales_Std,Sales_CV,Average_Weekly_Sales_Per_Size,Average_Holiday_Sales,Average_NonHoliday_Sales,Holiday_Sales_Uplift_Pct,Annualized_Sales_Trend_Pct,Store_Size_Reference,Number_of_Weeks,Number_of_Stores
+0,63237678.5,442221.528,440633.1457,32453.1992,0.0763,10.9283,441166.3987,442300.861,-0.367,2.4877,40420.0,143.0,7
+1,165646190.4634,1158364.9683,1131927.8629,161689.2504,0.143,8.0418,1248468.1675,1151590.2916,8.8285,0.282,146842.1579,143.0,38

@@ -1,0 +1,96 @@
+{
+    "model_name": "Random Forest Regressor",
+    "model_type": "Ensemble Tree-Based Regression",
+    "forecasting_objective": "One-week-ahead retail sales forecasting",
+    "target": "Weekly_Sales",
+    "features": [
+        "Store",
+        "Dept",
+        "Type",
+        "Size",
+        "Year",
+        "Month",
+        "Quarter",
+        "WeekOfYear",
+        "DayOfWeek",
+        "IsHoliday",
+        "Lag_1",
+        "Lag_2",
+        "Lag_4",
+        "Lag_13",
+        "Rolling_Mean_4",
+        "Rolling_Mean_13",
+        "Rolling_Std_4"
+    ],
+    "categorical_features": [
+        "Store",
+        "Dept",
+        "Type"
+    ],
+    "training_observations": 287196,
+    "validation_observations": 61450,
+    "training_time_seconds": 81.71657586097717,
+    "validation_metrics": {
+        "MAE": 1569.74364825514,
+        "RMSE": 3486.607435087571,
+        "R2": 0.9755555273729949,
+        "WAPE_Percent": 9.943748649166281,
+        "Mean_Forecast_Bias": 143.12854440103092,
+        "Observations": 61450
+    },
+    "model_comparison": {
+        "Naive_Baseline": {
+            "MAE": 1925.3800956875507,
+            "RMSE": 4403.831101946964,
+            "R2": 0.9610025799823192,
+            "WAPE_Percent": 12.196574734426122,
+            "Mean_Forecast_Bias": -30.711335394629778,
+            "Observations": 61450
+        },
+        "Gradient_Boosting": {
+            "MAE": 1520.924232420243,
+            "RMSE": 3165.745437204452,
+            "R2": 0.979847610589944,
+            "WAPE_Percent": 9.634495603055964,
+            "Mean_Forecast_Bias": 38.095697793200344,
+            "Observations": 61450
+        },
+        "Random_Forest": {
+            "MAE": 1569.74364825514,
+            "RMSE": 3486.607435087571,
+            "R2": 0.9755555273729949,
+            "WAPE_Percent": 9.943748649166281,
+            "Mean_Forecast_Bias": 143.12854440103092,
+            "Observations": 61450
+        }
+    },
+    "comparison_summary": {
+        "Random_Forest_vs_Baseline_WAPE_Improvement_Percent": 18.470973484883434,
+        "Random_Forest_vs_Gradient_Boosting_WAPE_Improvement_Percent": -3.2098519616556307,
+        "Random_Forest_vs_Baseline_MAE_Improvement_Percent": 18.470973509540382,
+        "Random_Forest_vs_Gradient_Boosting_MAE_Improvement_Percent": -3.209851930441713
+    },
+    "model_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.8,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "test_set_evaluated": false,
+    "model_path": "E:\\Integrated Retail Analytics for Store Optimization\\models\\random_forest_model.joblib",
+    "validation_predictions_path": "E:\\Integrated Retail Analytics for Store Optimization\\outputs\\forecasting\\predictions\\random_forest_validation_predictions.parquet"
+}

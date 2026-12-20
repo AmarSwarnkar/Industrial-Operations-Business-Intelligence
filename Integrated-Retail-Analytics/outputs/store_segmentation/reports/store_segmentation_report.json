@@ -1,0 +1,143 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "phase": "Store Segmentation",
+    "method": "K-Means Clustering",
+    "input_dataset": "E:\\Integrated Retail Analytics for Store Optimization\\data\\processed\\integrated_retail_data.parquet",
+    "number_of_stores": 45,
+    "number_of_clustering_features": 9,
+    "feature_columns": [
+        "Log_Average_Weekly_Sales",
+        "Log_Store_Size",
+        "Sales_CV",
+        "Holiday_Sales_Uplift_Pct",
+        "Log_Department_Count",
+        "Log_Sales_Per_Size",
+        "Store_Type_A",
+        "Store_Type_B",
+        "Store_Type_C"
+    ],
+    "candidate_cluster_evaluation": [
+        {
+            "Number_of_Clusters": 2,
+            "Silhouette_Score": 0.4891200330729842,
+            "Inertia": 234.0662149693279
+        },
+        {
+            "Number_of_Clusters": 3,
+            "Silhouette_Score": 0.5087408393291866,
+            "Inertia": 121.15447839007338
+        },
+        {
+            "Number_of_Clusters": 4,
+            "Silhouette_Score": 0.5192943519579637,
+            "Inertia": 95.75379323505497
+        },
+        {
+            "Number_of_Clusters": 5,
+            "Silhouette_Score": 0.46741262573045345,
+            "Inertia": 77.39275970354623
+        },
+        {
+            "Number_of_Clusters": 6,
+            "Silhouette_Score": 0.4843335764749802,
+            "Inertia": 63.97820377574658
+        }
+    ],
+    "selected_number_of_clusters": 4,
+    "selected_model_silhouette_score": 0.5192943519579637,
+    "pca_explained_variance_ratio": [
+        0.47608221330594797,
+        0.28998679315396414
+    ],
+    "pca_total_explained_variance_pct": 76.6069006459912,
+    "cluster_sizes": {
+        "0": 17,
+        "1": 6,
+        "2": 20,
+        "3": 2
+    },
+    "cluster_profiles": {
+        "0": {
+            "Total_Sales": 117688278.6365,
+            "Average_Weekly_Sales": 822994.9555,
+            "Median_Weekly_Sales": 797856.5818,
+            "Weekly_Sales_Std": 135030.2681,
+            "Sales_CV": 0.1616,
+            "Average_Holiday_Sales": 903770.8275,
+            "Average_NonHoliday_Sales": 816921.5817,
+            "Holiday_Sales_Uplift_Pct": 10.9926,
+            "Store_Size": 101190.7059,
+            "Average_Weekly_Sales_Per_Size": 8.3475,
+            "Department_Count": 75.6471,
+            "Number_of_Weeks": 143.0,
+            "Number_of_Stores": 17.0
+        },
+        "1": {
+            "Total_Sales": 67583921.2567,
+            "Average_Weekly_Sales": 472614.834,
+            "Median_Weekly_Sales": 471000.7717,
+            "Weekly_Sales_Std": 33839.9112,
+            "Sales_CV": 0.0735,
+            "Average_Holiday_Sales": 470928.3787,
+            "Average_NonHoliday_Sales": 472741.6351,
+            "Holiday_Sales_Uplift_Pct": -0.6167,
+            "Store_Size": 40541.6667,
+            "Average_Weekly_Sales_Per_Size": 11.6585,
+            "Department_Count": 62.3333,
+            "Number_of_Weeks": 143.0,
+            "Number_of_Stores": 6.0
+        },
+        "2": {
+            "Total_Sales": 212022114.291,
+            "Average_Weekly_Sales": 1482672.1279,
+            "Median_Weekly_Sales": 1453821.466,
+            "Weekly_Sales_Std": 189397.5892,
+            "Sales_CV": 0.1262,
+            "Average_Holiday_Sales": 1585502.2834,
+            "Average_NonHoliday_Sales": 1474940.5373,
+            "Holiday_Sales_Uplift_Pct": 7.5147,
+            "Store_Size": 190992.5,
+            "Average_Weekly_Sales_Per_Size": 7.7162,
+            "Department_Count": 77.25,
+            "Number_of_Weeks": 143.0,
+            "Number_of_Stores": 20.0
+        },
+        "3": {
+            "Total_Sales": 45286218.465,
+            "Average_Weekly_Sales": 316686.8424,
+            "Median_Weekly_Sales": 315847.485,
+            "Weekly_Sales_Std": 42429.0505,
+            "Sales_CV": 0.1277,
+            "Average_Holiday_Sales": 315117.5745,
+            "Average_NonHoliday_Sales": 316804.8325,
+            "Holiday_Sales_Uplift_Pct": -0.2783,
+            "Store_Size": 39800.0,
+            "Average_Weekly_Sales_Per_Size": 7.9531,
+            "Department_Count": 63.0,
+            "Number_of_Weeks": 143.0,
+            "Number_of_Stores": 2.0
+        }
+    },
+    "limitations": [
+        "Segmentation is exploratory and depends on selected features.",
+        "K-Means assumes Euclidean distance and favors compact clusters.",
+        "Store-level averages may hide department-level differences.",
+        "Holiday uplift is descriptive and does not establish causality.",
+        "Silhouette score is an internal clustering metric, not business validation.",
+        "The selected cluster count is the best among the tested candidate values, not necessarily a globally optimal solution.",
+        "PCA is used for visualization and may not preserve all dimensions of the original feature space."
+    ],
+    "output_files": [
+        "reports/store_level_features.csv",
+        "reports/silhouette_scores.csv",
+        "reports/cluster_profiles.csv",
+        "reports/cluster_store_type_distribution.csv",
+        "reports/store_cluster_assignments.csv",
+        "reports/store_pca_coordinates.csv",
+        "charts/silhouette_score_comparison.png",
+        "charts/store_segmentation_pca.png",
+        "charts/cluster_profile_comparison.png",
+        "charts/cluster_store_type_composition.png",
+        "models/store_segmentation_model.joblib"
+    ]
+}

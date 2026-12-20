@@ -1,0 +1,78 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "evaluation_type": "Final Tuned XGBoost Test Evaluation",
+    "model": {
+        "algorithm": "XGBoost Regressor",
+        "model_path": "models\\xgboost_tuned_model.joblib",
+        "selected_configuration": {
+            "name": "Deeper_Trees",
+            "n_estimators": 600,
+            "learning_rate": 0.05,
+            "max_depth": 10,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "reg_alpha": 0.1,
+            "reg_lambda": 1.5
+        },
+        "features": [
+            "Store",
+            "Dept",
+            "Type",
+            "Size",
+            "Year",
+            "Month",
+            "Quarter",
+            "WeekOfYear",
+            "DayOfWeek",
+            "IsHoliday",
+            "Lag_1",
+            "Lag_2",
+            "Lag_4",
+            "Lag_13",
+            "Rolling_Mean_4",
+            "Rolling_Mean_13",
+            "Rolling_Std_4"
+        ],
+        "categorical_features": [
+            "Store",
+            "Dept",
+            "Type"
+        ]
+    },
+    "test_dataset": {
+        "observations": 64146,
+        "unique_dates": 22,
+        "start_date": "2012-06-01",
+        "end_date": "2012-10-26"
+    },
+    "forecasting_protocol": "One-week-ahead rolling forecasting. Actual sales from the preceding week are assumed to be available when generating the next week's forecast. This is not a fixed-origin multi-week forecast.",
+    "evaluation_metrics": {
+        "MAE": 1211.130765049954,
+        "RMSE": 2555.428378922215,
+        "R2": 0.9866344209537924,
+        "WAPE_Percent": 7.543390806876886,
+        "Mean_Forecast_Bias": 48.827516725982726,
+        "Observations": 64146
+    },
+    "baseline_test_metrics": {
+        "MAE": 1561.820298693605,
+        "RMSE": 3501.175226317527,
+        "R2": 0.9749107288329523,
+        "WAPE_Percent": 9.727620850811364,
+        "Mean_Forecast_Bias": 37.12380226358621,
+        "Observations": 64146
+    },
+    "baseline_comparison": {
+        "MAE_Improvement_Percent": 22.453897797140144,
+        "WAPE_Improvement_Percent": 22.453897797140147,
+        "Baseline_MAE": 1561.820298693605,
+        "Tuned_XGBoost_MAE": 1211.130765049954,
+        "Baseline_WAPE_Percent": 9.727620850811364,
+        "Tuned_XGBoost_WAPE_Percent": 7.543390806876886
+    },
+    "test_set_methodology_note": "The naive baseline was evaluated on the test partition during an earlier development phase. The test partition was not used to tune or select the XGBoost configurations. This prior baseline evaluation is disclosed for methodological transparency.",
+    "test_set_evaluated": true,
+    "prediction_output": "outputs\\forecasting\\predictions\\xgboost_tuned_test_predictions.parquet",
+    "execution_time_seconds": 2.1
+}

@@ -1,0 +1,63 @@
+{
+    "significance_level": 0.05,
+    "H1_holiday_effect": {
+        "hypothesis": "Difference in average store-level weekly sales between holiday and non-holiday periods",
+        "primary_test": "Paired samples t-test",
+        "sensitivity_test": "Wilcoxon signed-rank test",
+        "sample_size_stores": 45,
+        "holiday_mean": 1122887.8923555554,
+        "non_holiday_mean": 1041256.3802088555,
+        "mean_difference": 81631.51214670009,
+        "confidence_interval_95": [
+            64587.403236897895,
+            98675.62105650228
+        ],
+        "t_statistic": 9.652455490862085,
+        "p_value": 1.966293307021728e-12,
+        "hedges_g": 1.413659194306536,
+        "wilcoxon_statistic": 24.0,
+        "wilcoxon_p_value": 4.331468517193571e-11,
+        "reject_null": true,
+        "interpretation": "Statistically significant difference",
+        "limitation": "Store-level pairing reduces repeated-store dependence, but stores share calendar periods and common economic conditions."
+    },
+    "H2_store_type": {
+        "hypothesis": "Differences in total sales across store types",
+        "test": "Welch's One-way ANOVA",
+        "stores_per_type": {
+            "A": 22,
+            "B": 17,
+            "C": 6
+        },
+        "type_means": {
+            "A": 196864305.57954547,
+            "B": 117688278.6364706,
+            "C": 67583921.25666668
+        },
+        "levene_statistic": 2.4603617468669725,
+        "levene_p_value": 0.0976284504650611,
+        "f_statistic": 29.948536816006797,
+        "p_value": 1.3147437248450118e-07,
+        "eta_squared_descriptive": 0.3973162712250686,
+        "reject_null": true,
+        "interpretation": "At least one store-type mean differs statistically",
+        "limitation": "The number of stores is small, particularly for Type C. Welch ANOVA tests an overall difference and does not identify which specific pairs differ."
+    },
+    "H3_store_size": {
+        "hypothesis": "Association between store size and total sales",
+        "primary_test": "Pearson correlation",
+        "robustness_test": "Spearman rank correlation",
+        "sample_size": 45,
+        "pearson_correlation": 0.8461612451718924,
+        "pearson_p_value": 2.5014254193921655e-13,
+        "pearson_confidence_interval_95": [
+            0.7352453933447648,
+            0.9129414739652244
+        ],
+        "spearman_correlation": 0.8452440159429083,
+        "spearman_p_value": 2.815118598646646e-13,
+        "reject_null": true,
+        "interpretation": "Statistically significant positive association",
+        "limitation": "Correlation does not establish causation. Store type, location and customer demand may also influence total sales."
+    }
+}

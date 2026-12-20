@@ -1,0 +1,128 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "phase": "Behavioral Store Segmentation",
+    "method": "K-Means Clustering",
+    "number_of_stores": 45,
+    "number_of_behavioral_features": 4,
+    "behavioral_features": [
+        "Average_Weekly_Sales_Per_Size",
+        "Sales_CV",
+        "Holiday_Sales_Uplift_Pct",
+        "Annualized_Sales_Trend_Pct"
+    ],
+    "excluded_independent_features": [
+        "Store_Type",
+        "Store_Size_Reference"
+    ],
+    "selected_number_of_clusters": 2,
+    "silhouette_evaluation": [
+        {
+            "Number_of_Clusters": 2,
+            "Silhouette_Score": 0.3469956962930042,
+            "Inertia": 133.06251924510622,
+            "Minimum_Cluster_Size": 7
+        },
+        {
+            "Number_of_Clusters": 3,
+            "Silhouette_Score": 0.30033058936296275,
+            "Inertia": 105.85743248078383,
+            "Minimum_Cluster_Size": 6
+        },
+        {
+            "Number_of_Clusters": 4,
+            "Silhouette_Score": 0.25472549611508194,
+            "Inertia": 82.59238849296281,
+            "Minimum_Cluster_Size": 3
+        },
+        {
+            "Number_of_Clusters": 5,
+            "Silhouette_Score": 0.2593773233478655,
+            "Inertia": 68.76381698652972,
+            "Minimum_Cluster_Size": 3
+        },
+        {
+            "Number_of_Clusters": 6,
+            "Silhouette_Score": 0.2238656488026646,
+            "Inertia": 59.71045422503339,
+            "Minimum_Cluster_Size": 1
+        }
+    ],
+    "selected_silhouette_score": 0.3469956962930042,
+    "cluster_sizes": {
+        "0": 7,
+        "1": 38
+    },
+    "pca_explained_variance_ratio": [
+        0.4639838343195823,
+        0.270211120254754
+    ],
+    "pca_total_explained_variance_pct": 73.41949545743363,
+    "cluster_profiles": {
+        "0": {
+            "Total_Sales": 63237678.5,
+            "Average_Weekly_Sales": 442221.528,
+            "Median_Weekly_Sales": 440633.1457,
+            "Weekly_Sales_Std": 32453.1992,
+            "Sales_CV": 0.0763,
+            "Average_Weekly_Sales_Per_Size": 10.9283,
+            "Average_Holiday_Sales": 441166.3987,
+            "Average_NonHoliday_Sales": 442300.861,
+            "Holiday_Sales_Uplift_Pct": -0.367,
+            "Annualized_Sales_Trend_Pct": 2.4877,
+            "Store_Size_Reference": 40420.0,
+            "Number_of_Weeks": 143.0,
+            "Number_of_Stores": 7.0
+        },
+        "1": {
+            "Total_Sales": 165646190.4634,
+            "Average_Weekly_Sales": 1158364.9683,
+            "Median_Weekly_Sales": 1131927.8629,
+            "Weekly_Sales_Std": 161689.2504,
+            "Sales_CV": 0.143,
+            "Average_Weekly_Sales_Per_Size": 8.0418,
+            "Average_Holiday_Sales": 1248468.1675,
+            "Average_NonHoliday_Sales": 1151590.2916,
+            "Holiday_Sales_Uplift_Pct": 8.8285,
+            "Annualized_Sales_Trend_Pct": 0.282,
+            "Store_Size_Reference": 146842.1579,
+            "Number_of_Weeks": 143.0,
+            "Number_of_Stores": 38.0
+        }
+    },
+    "store_type_composition": {
+        "0": {
+            "A": 14.29,
+            "B": 0.0,
+            "C": 85.71
+        },
+        "1": {
+            "A": 55.26,
+            "B": 44.74,
+            "C": 0.0
+        }
+    },
+    "limitations": [
+        "Clusters are exploratory and depend on feature selection.",
+        "Silhouette Score measures internal separation, not commercial usefulness.",
+        "K-Means favors compact clusters and uses Euclidean distance.",
+        "The number of stores is relatively small.",
+        "Holiday uplift does not establish a causal holiday effect.",
+        "Annualized sales trend assumes a linear trend over the observed period.",
+        "Sales efficiency is normalized by store size but does not measure profit, margin, or operating cost.",
+        "Store type is excluded from model fitting but retained for post-clustering interpretation."
+    ],
+    "output_files": [
+        "reports/behavioral_store_features.csv",
+        "reports/behavioral_silhouette_scores.csv",
+        "reports/behavioral_cluster_profiles.csv",
+        "reports/behavioral_cluster_store_type_distribution.csv",
+        "reports/store_type_behavioral_cluster_distribution.csv",
+        "reports/behavioral_store_cluster_assignments.csv",
+        "reports/behavioral_store_pca_coordinates.csv",
+        "charts/behavioral_silhouette_comparison.png",
+        "charts/behavioral_store_segmentation_pca.png",
+        "charts/behavioral_cluster_profile_comparison.png",
+        "charts/behavioral_cluster_store_type_composition.png",
+        "models/behavioral_store_segmentation_model.joblib"
+    ]
+}

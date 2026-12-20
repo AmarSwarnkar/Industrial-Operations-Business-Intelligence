@@ -1,0 +1,729 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "phase": 17,
+    "report_title": "Integrated Business Recommendations",
+    "dataset_overview": {
+        "observations": 421570,
+        "stores": 45,
+        "departments": 81,
+        "date_start": "2010-02-05",
+        "date_end": "2012-10-26",
+        "total_observed_weekly_sales": 6737218987.110001,
+        "average_sales_per_observation": 15981.258123467042
+    },
+    "sales_performance": {
+        "top_10_stores": [
+            {
+                "Store": 20,
+                "Type": "A",
+                "Size": 203742,
+                "Total_Sales": 301397792.46,
+                "Average_Weekly_Sales": 29508.30159193264,
+                "Median_Weekly_Sales": 16249.779999999999,
+                "Sales_Std": 35661.53062041067,
+                "Department_Count": 78,
+                "Observation_Count": 10214,
+                "Sales_CV": 1.208525353765541,
+                "Sales_Per_Size": 0.14483170672680468
+            },
+            {
+                "Store": 4,
+                "Type": "A",
+                "Size": 205863,
+                "Total_Sales": 299543953.38000005,
+                "Average_Weekly_Sales": 29161.210414719633,
+                "Median_Weekly_Sales": 15116.81,
+                "Sales_Std": 34583.67781417217,
+                "Department_Count": 78,
+                "Observation_Count": 10272,
+                "Sales_CV": 1.1859479535429522,
+                "Sales_Per_Size": 0.14165348029864344
+            },
+            {
+                "Store": 14,
+                "Type": "A",
+                "Size": 200898,
+                "Total_Sales": 288999911.34,
+                "Average_Weekly_Sales": 28784.85172709163,
+                "Median_Weekly_Sales": 15208.805,
+                "Sales_Std": 36911.11674383079,
+                "Department_Count": 77,
+                "Observation_Count": 10040,
+                "Sales_CV": 1.282310469888261,
+                "Sales_Per_Size": 0.14328092727200684
+            },
+            {
+                "Store": 13,
+                "Type": "A",
+                "Size": 219622,
+                "Total_Sales": 286517703.79999995,
+                "Average_Weekly_Sales": 27355.136891350005,
+                "Median_Weekly_Sales": 14018.455,
+                "Sales_Std": 33853.47463805783,
+                "Department_Count": 79,
+                "Observation_Count": 10474,
+                "Sales_CV": 1.2375545687275529,
+                "Sales_Per_Size": 0.12455554038916869
+            },
+            {
+                "Store": 2,
+                "Type": "A",
+                "Size": 202307,
+                "Total_Sales": 275382440.98,
+                "Average_Weekly_Sales": 26898.070031256106,
+                "Median_Weekly_Sales": 14333.53,
+                "Sales_Std": 33077.61205860857,
+                "Department_Count": 78,
+                "Observation_Count": 10238,
+                "Sales_CV": 1.2297392348288076,
+                "Sales_Per_Size": 0.13295669468311083
+            },
+            {
+                "Store": 10,
+                "Type": "B",
+                "Size": 126512,
+                "Total_Sales": 271617713.89,
+                "Average_Weekly_Sales": 26332.303818710614,
+                "Median_Weekly_Sales": 13941.43,
+                "Sales_Std": 32133.006264049385,
+                "Department_Count": 77,
+                "Observation_Count": 10315,
+                "Sales_CV": 1.2202884519818216,
+                "Sales_Per_Size": 0.20814075991772016
+            },
+            {
+                "Store": 27,
+                "Type": "A",
+                "Size": 204184,
+                "Total_Sales": 253855916.87999994,
+                "Average_Weekly_Sales": 24826.984535941316,
+                "Median_Weekly_Sales": 13625.95,
+                "Sales_Std": 29718.91909463844,
+                "Department_Count": 78,
+                "Observation_Count": 10225,
+                "Sales_CV": 1.197041028144808,
+                "Sales_Per_Size": 0.12159123406310639
+            },
+            {
+                "Store": 6,
+                "Type": "A",
+                "Size": 202505,
+                "Total_Sales": 223756130.64000002,
+                "Average_Weekly_Sales": 21913.24362354324,
+                "Median_Weekly_Sales": 13637.84,
+                "Sales_Std": 23633.42707495093,
+                "Department_Count": 77,
+                "Observation_Count": 10211,
+                "Sales_CV": 1.0784997182963618,
+                "Sales_Per_Size": 0.1082108768847349
+            },
+            {
+                "Store": 1,
+                "Type": "A",
+                "Size": 151315,
+                "Total_Sales": 222402808.85,
+                "Average_Weekly_Sales": 21710.543620655993,
+                "Median_Weekly_Sales": 10289.375,
+                "Sales_Std": 27748.945510506313,
+                "Department_Count": 77,
+                "Observation_Count": 10244,
+                "Sales_CV": 1.2781322289924248,
+                "Sales_Per_Size": 0.14347912381889433
+            },
+            {
+                "Store": 39,
+                "Type": "A",
+                "Size": 184109,
+                "Total_Sales": 207445542.47,
+                "Average_Weekly_Sales": 21000.763562462038,
+                "Median_Weekly_Sales": 11016.425,
+                "Sales_Std": 25373.751512392548,
+                "Department_Count": 75,
+                "Observation_Count": 9878,
+                "Sales_CV": 1.2082299501598617,
+                "Sales_Per_Size": 0.11406701227241492
+            }
+        ],
+        "bottom_10_stores": [
+            {
+                "Store": 29,
+                "Type": "B",
+                "Size": 93638,
+                "Total_Sales": 77141554.31,
+                "Average_Weekly_Sales": 8158.810609201481,
+                "Median_Weekly_Sales": 4712.54,
+                "Sales_Std": 10219.308122307173,
+                "Department_Count": 77,
+                "Observation_Count": 9455,
+                "Sales_CV": 1.2525487613086481,
+                "Sales_Per_Size": 0.08713140615136464
+            },
+            {
+                "Store": 16,
+                "Type": "B",
+                "Size": 57197,
+                "Total_Sales": 74252425.39999998,
+                "Average_Weekly_Sales": 7863.224123689503,
+                "Median_Weekly_Sales": 4134.91,
+                "Sales_Std": 10491.36926904321,
+                "Department_Count": 76,
+                "Observation_Count": 9443,
+                "Sales_CV": 1.3342325112463609,
+                "Sales_Per_Size": 0.1374761634996504
+            },
+            {
+                "Store": 37,
+                "Type": "C",
+                "Size": 39910,
+                "Total_Sales": 74202740.32000001,
+                "Average_Weekly_Sales": 10297.355026366917,
+                "Median_Weekly_Sales": 1722.9,
+                "Sales_Std": 16295.492637803965,
+                "Department_Count": 62,
+                "Observation_Count": 7206,
+                "Sales_CV": 1.5824930378799704,
+                "Sales_Per_Size": 0.25801440807734694
+            },
+            {
+                "Store": 30,
+                "Type": "C",
+                "Size": 42988,
+                "Total_Sales": 62716885.12,
+                "Average_Weekly_Sales": 8764.237719396311,
+                "Median_Weekly_Sales": 1047.95,
+                "Sales_Std": 14364.314622075943,
+                "Department_Count": 64,
+                "Observation_Count": 7156,
+                "Sales_CV": 1.6389690788836078,
+                "Sales_Per_Size": 0.2038763775797039
+            },
+            {
+                "Store": 3,
+                "Type": "B",
+                "Size": 37392,
+                "Total_Sales": 57586735.07,
+                "Average_Weekly_Sales": 6373.03398295706,
+                "Median_Weekly_Sales": 2804.815,
+                "Sales_Std": 14251.034807115779,
+                "Department_Count": 72,
+                "Observation_Count": 9036,
+                "Sales_CV": 2.2361460562153415,
+                "Sales_Per_Size": 0.17043843557330607
+            },
+            {
+                "Store": 38,
+                "Type": "C",
+                "Size": 39690,
+                "Total_Sales": 55159626.42,
+                "Average_Weekly_Sales": 7492.478459657702,
+                "Median_Weekly_Sales": 751.255,
+                "Sales_Std": 12733.35627289605,
+                "Department_Count": 63,
+                "Observation_Count": 7362,
+                "Sales_CV": 1.6994852025877936,
+                "Sales_Per_Size": 0.18877496748948608
+            },
+            {
+                "Store": 36,
+                "Type": "A",
+                "Size": 39910,
+                "Total_Sales": 53412214.97,
+                "Average_Weekly_Sales": 8584.41256348441,
+                "Median_Weekly_Sales": 1903.2849999999999,
+                "Sales_Std": 12995.813450951362,
+                "Department_Count": 63,
+                "Observation_Count": 6222,
+                "Sales_CV": 1.5138850043428442,
+                "Sales_Per_Size": 0.21509427620857954
+            },
+            {
+                "Store": 5,
+                "Type": "B",
+                "Size": 34875,
+                "Total_Sales": 45475688.9,
+                "Average_Weekly_Sales": 5053.4158128680965,
+                "Median_Weekly_Sales": 2582.66,
+                "Sales_Std": 8068.2210498118275,
+                "Department_Count": 72,
+                "Observation_Count": 8999,
+                "Sales_CV": 1.5965876050149652,
+                "Sales_Per_Size": 0.14490081183851172
+            },
+            {
+                "Store": 44,
+                "Type": "C",
+                "Size": 39910,
+                "Total_Sales": 43293087.84,
+                "Average_Weekly_Sales": 6038.929814479007,
+                "Median_Weekly_Sales": 799.53,
+                "Sales_Std": 10609.468795390445,
+                "Department_Count": 62,
+                "Observation_Count": 7169,
+                "Sales_CV": 1.7568458520503187,
+                "Sales_Per_Size": 0.1513137011896519
+            },
+            {
+                "Store": 33,
+                "Type": "A",
+                "Size": 39690,
+                "Total_Sales": 37160221.96,
+                "Average_Weekly_Sales": 5728.4140527208265,
+                "Median_Weekly_Sales": 912.81,
+                "Sales_Std": 8973.688840108382,
+                "Department_Count": 63,
+                "Observation_Count": 6487,
+                "Sales_CV": 1.5665223842969498,
+                "Sales_Per_Size": 0.14432890029530931
+            }
+        ],
+        "top_15_departments": [
+            {
+                "Dept": 92,
+                "Total_Sales": 483943341.87,
+                "Average_Weekly_Sales": 75204.87053146854,
+                "Median_Weekly_Sales": 61816.77,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 7.183132132054869
+            },
+            {
+                "Dept": 95,
+                "Total_Sales": 449320162.52,
+                "Average_Weekly_Sales": 69824.42308003108,
+                "Median_Weekly_Sales": 60774.39,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 6.669223063398455
+            },
+            {
+                "Dept": 38,
+                "Total_Sales": 393118136.92,
+                "Average_Weekly_Sales": 61090.61956798757,
+                "Median_Weekly_Sales": 57336.65,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 5.835020914002264
+            },
+            {
+                "Dept": 72,
+                "Total_Sales": 305725152.21,
+                "Average_Weekly_Sales": 50566.5154168045,
+                "Median_Weekly_Sales": 44312.36,
+                "Store_Count": 45,
+                "Observation_Count": 6046,
+                "Sales_Share_Pct": 4.537853865147167
+            },
+            {
+                "Dept": 90,
+                "Total_Sales": 291068463.68,
+                "Average_Weekly_Sales": 45232.08448795649,
+                "Median_Weekly_Sales": 40535.79,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 4.320305815157373
+            },
+            {
+                "Dept": 40,
+                "Total_Sales": 288936022.05,
+                "Average_Weekly_Sales": 44900.70272727273,
+                "Median_Weekly_Sales": 42717.87,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 4.288654155413495
+            },
+            {
+                "Dept": 2,
+                "Total_Sales": 280611174.43,
+                "Average_Weekly_Sales": 43607.020113442115,
+                "Median_Weekly_Sales": 41412.61,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 4.1650891112027075
+            },
+            {
+                "Dept": 91,
+                "Total_Sales": 216781705.73,
+                "Average_Weekly_Sales": 33687.91075835276,
+                "Median_Weekly_Sales": 31033.63,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 3.2176734368403057
+            },
+            {
+                "Dept": 13,
+                "Total_Sales": 197321569.95,
+                "Average_Weekly_Sales": 30663.802634032632,
+                "Median_Weekly_Sales": 27970.82,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 2.9288282053400065
+            },
+            {
+                "Dept": 8,
+                "Total_Sales": 194280780.73,
+                "Average_Weekly_Sales": 30191.263516705516,
+                "Median_Weekly_Sales": 28472.64,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 2.8836940153156387
+            },
+            {
+                "Dept": 94,
+                "Total_Sales": 189912450.33,
+                "Average_Weekly_Sales": 33405.88396306069,
+                "Median_Weekly_Sales": 35003.7,
+                "Store_Count": 45,
+                "Observation_Count": 5685,
+                "Sales_Share_Pct": 2.8188552382422247
+            },
+            {
+                "Dept": 4,
+                "Total_Sales": 167146745.58,
+                "Average_Weekly_Sales": 25974.63023776224,
+                "Median_Weekly_Sales": 24259.42,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 2.480945712166903
+            },
+            {
+                "Dept": 93,
+                "Total_Sales": 159698663.19,
+                "Average_Weekly_Sales": 27008.060745814306,
+                "Median_Weekly_Sales": 26830.45,
+                "Store_Count": 43,
+                "Observation_Count": 5913,
+                "Sales_Share_Pct": 2.3703944238051906
+            },
+            {
+                "Dept": 7,
+                "Total_Sales": 155477562.75,
+                "Average_Weekly_Sales": 24161.237412587412,
+                "Median_Weekly_Sales": 18885.93,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 2.3077409691961592
+            },
+            {
+                "Dept": 79,
+                "Total_Sales": 141396544.14,
+                "Average_Weekly_Sales": 21973.04493240093,
+                "Median_Weekly_Sales": 19311.36,
+                "Store_Count": 45,
+                "Observation_Count": 6435,
+                "Sales_Share_Pct": 2.098737541566145
+            }
+        ],
+        "bottom_15_departments": [
+            {
+                "Dept": 65,
+                "Total_Sales": 6498163.99,
+                "Average_Weekly_Sales": 45441.70622377622,
+                "Median_Weekly_Sales": 47281.16,
+                "Store_Count": 1,
+                "Observation_Count": 143,
+                "Sales_Share_Pct": 0.09645172588916327
+            },
+            {
+                "Dept": 59,
+                "Total_Sales": 4240394.52,
+                "Average_Weekly_Sales": 694.4635637078283,
+                "Median_Weekly_Sales": 310.63,
+                "Store_Count": 45,
+                "Observation_Count": 6106,
+                "Sales_Share_Pct": 0.06293983508793381
+            },
+            {
+                "Dept": 50,
+                "Total_Sales": 4153197.13,
+                "Average_Weekly_Sales": 2658.8970102432777,
+                "Median_Weekly_Sales": 2300.0,
+                "Store_Count": 14,
+                "Observation_Count": 1562,
+                "Sales_Share_Pct": 0.06164557123564061
+            },
+            {
+                "Dept": 28,
+                "Total_Sales": 3785153.25,
+                "Average_Weekly_Sales": 618.0851159372959,
+                "Median_Weekly_Sales": 530.855,
+                "Store_Count": 43,
+                "Observation_Count": 6124,
+                "Sales_Share_Pct": 0.056182725502049925
+            },
+            {
+                "Dept": 48,
+                "Total_Sales": 2342804.61,
+                "Average_Weekly_Sales": 1344.893576349024,
+                "Median_Weekly_Sales": 995.0,
+                "Store_Count": 25,
+                "Observation_Count": 1742,
+                "Sales_Share_Pct": 0.034774060550538374
+            },
+            {
+                "Dept": 60,
+                "Total_Sales": 2005020.96,
+                "Average_Weekly_Sales": 347.37022869022866,
+                "Median_Weekly_Sales": 279.0,
+                "Store_Count": 45,
+                "Observation_Count": 5772,
+                "Sales_Share_Pct": 0.029760364979023405
+            },
+            {
+                "Dept": 54,
+                "Total_Sales": 516294.63,
+                "Average_Weekly_Sales": 108.3059848961611,
+                "Median_Weekly_Sales": 58.92,
+                "Store_Count": 37,
+                "Observation_Count": 4767,
+                "Sales_Share_Pct": 0.007663319701909673
+            },
+            {
+                "Dept": 99,
+                "Total_Sales": 358149.85,
+                "Average_Weekly_Sales": 415.4870649651972,
+                "Median_Weekly_Sales": 59.92,
+                "Store_Count": 37,
+                "Observation_Count": 862,
+                "Sales_Share_Pct": 0.005315989441418351
+            },
+            {
+                "Dept": 77,
+                "Total_Sales": 49344.27,
+                "Average_Weekly_Sales": 328.9618,
+                "Median_Weekly_Sales": 198.0,
+                "Store_Count": 37,
+                "Observation_Count": 150,
+                "Sales_Share_Pct": 0.0007324130341377954
+            },
+            {
+                "Dept": 45,
+                "Total_Sales": 44937.63,
+                "Average_Weekly_Sales": 23.211585743801653,
+                "Median_Weekly_Sales": 14.94,
+                "Store_Count": 37,
+                "Observation_Count": 1936,
+                "Sales_Share_Pct": 0.0006670056307502698
+            },
+            {
+                "Dept": 51,
+                "Total_Sales": 30572.83,
+                "Average_Weekly_Sales": 21.931728837876616,
+                "Median_Weekly_Sales": 11.0,
+                "Store_Count": 37,
+                "Observation_Count": 1394,
+                "Sales_Share_Pct": 0.0004537900587541171
+            },
+            {
+                "Dept": 78,
+                "Total_Sales": 1714.71,
+                "Average_Weekly_Sales": 7.296638297872341,
+                "Median_Weekly_Sales": 9.88,
+                "Store_Count": 37,
+                "Observation_Count": 235,
+                "Sales_Share_Pct": 2.5451302730112717e-05
+            },
+            {
+                "Dept": 39,
+                "Total_Sales": 177.98,
+                "Average_Weekly_Sales": 11.12375,
+                "Median_Weekly_Sales": 10.43,
+                "Store_Count": 5,
+                "Observation_Count": 16,
+                "Sales_Share_Pct": 2.6417428369260463e-06
+            },
+            {
+                "Dept": 43,
+                "Total_Sales": 14.32,
+                "Average_Weekly_Sales": 1.1933333333333334,
+                "Median_Weekly_Sales": 0.75,
+                "Store_Count": 5,
+                "Observation_Count": 12,
+                "Sales_Share_Pct": 2.1255060919643212e-07
+            },
+            {
+                "Dept": 47,
+                "Total_Sales": -4962.93,
+                "Average_Weekly_Sales": -7.682554179566564,
+                "Median_Weekly_Sales": 17.985,
+                "Store_Count": 37,
+                "Observation_Count": 646,
+                "Sales_Share_Pct": -7.366437115218218e-05
+            }
+        ]
+    },
+    "holiday_analysis": {
+        "holiday_average_sales": 17035.823187350394,
+        "nonholiday_average_sales": 15901.445069008367,
+        "holiday_uplift_pct": 7.133805219708678,
+        "observations": [
+            {
+                "IsHoliday": false,
+                "Average_Weekly_Sales": 15901.445069008367,
+                "Median_Weekly_Sales": 7589.95,
+                "Total_Sales": 6231919435.55,
+                "Observation_Count": 391909
+            },
+            {
+                "IsHoliday": true,
+                "Average_Weekly_Sales": 17035.823187350394,
+                "Median_Weekly_Sales": 7947.74,
+                "Total_Sales": 505299551.56,
+                "Observation_Count": 29661
+            }
+        ]
+    },
+    "sales_data_quality": {
+        "negative_sales_count": 1285,
+        "negative_sales_pct": 0.30481296107408024,
+        "zero_sales_count": 73,
+        "zero_sales_pct": 0.017316222691367983,
+        "positive_sales_count": 420212
+    },
+    "anomaly_detection": {
+        "Total_Observations": 421570,
+        "Detected_Anomalies": 21602,
+        "Detected_Anomaly_Pct": 5.12417866546481,
+        "Negative_Sales_Observations": 1285
+    },
+    "forecasting_metrics": {
+        "MAE": 1211.130765049954,
+        "RMSE": 2555.428378922215,
+        "R2": 0.9866344209537924,
+        "WAPE": 7.543390806876886,
+        "Mean_Bias": 48.827516725982726,
+        "Observations": 64146
+    },
+    "baseline_forecasting_metrics": {
+        "MAE": 1561.820298693605,
+        "RMSE": 3501.175226317527,
+        "R2": 0.9749107288329523,
+        "WAPE": 9.727620850811364,
+        "Mean_Bias": 37.12380226358621,
+        "Observations": 64146
+    },
+    "forecasting_comparison": {
+        "MAE_Improvement_Percent": 22.453897797140144,
+        "WAPE_Improvement_Percent": 22.453897797140147,
+        "Baseline_MAE": 1561.820298693605,
+        "Tuned_XGBoost_MAE": 1211.130765049954,
+        "Baseline_WAPE_Percent": 9.727620850811364,
+        "Tuned_XGBoost_WAPE_Percent": 7.543390806876886
+    },
+    "structural_segmentation": {
+        "0": 17,
+        "1": 6,
+        "2": 20,
+        "3": 2
+    },
+    "behavioral_segmentation": {
+        "0": 7,
+        "1": 38
+    },
+    "sensitivity_analysis": {
+        "Selected_K": 4,
+        "Silhouette_Score": 0.37773484972467714,
+        "Adjusted_Rand_Index": 0.5016221053809151
+    },
+    "recommendations": [
+        {
+            "Business_Area": "Demand Forecasting",
+            "Finding": "The selected XGBoost model provides one-week-ahead demand predictions.",
+            "Recommended_Action": "Pilot weekly department-level forecasting for replenishment planning. Compare forecast quantities with actual sales and review forecast errors regularly.",
+            "Priority": "High",
+            "Evidence": "Test MAE: 1,211.13; Test WAPE: 7.54%; Test R\u00b2: 0.9866; Test observations: 64,146; baseline improvement: 22.45%",
+            "Limitation": "The evaluation uses rolling one-week-ahead predictions with actual previous-week sales. It is not a fixed-origin multiweek forecast. Historical performance does not guarantee future accuracy."
+        },
+        {
+            "Business_Area": "Inventory Planning",
+            "Finding": "Previous-week sales are a highly informative predictor in the selected forecasting model.",
+            "Recommended_Action": "Use recent sales history as an input to weekly replenishment planning. Combine forecasts with inventory-on-hand, supplier lead times, stockout records, and safety-stock policies before placing orders.",
+            "Priority": "High",
+            "Evidence": "Phase 12 permutation importance identified Lag_1 as the strongest validation predictor.",
+            "Limitation": "The dataset does not include inventory-on-hand, purchase orders, stockouts, or supplier lead times. Forecasted sales alone cannot determine optimal order quantities."
+        },
+        {
+            "Business_Area": "Holiday Planning",
+            "Finding": "Average weekly sales during holiday observations were 7.13% different from non-holiday observations.",
+            "Recommended_Action": "Use holiday periods as a planning signal. Examine store-level and department-level holiday response before allocating additional inventory, staffing, and promotional budgets.",
+            "Priority": "High",
+            "Evidence": "Calculated from observed Weekly_Sales grouped by IsHoliday.",
+            "Limitation": "This is an observational comparison. Holiday and non-holiday weeks differ in calendar timing and other conditions. The difference does not establish a causal holiday effect."
+        },
+        {
+            "Business_Area": "Store Performance",
+            "Finding": "Store 20 has the highest observed cumulative sales, while Store 33 has the lowest.",
+            "Recommended_Action": "Investigate differences in department mix, store size, sales trends, and holiday response. Use the findings to identify practices that may be transferable across stores.",
+            "Priority": "Medium",
+            "Evidence": "Store-level cumulative sales and average weekly sales were calculated from the integrated dataset.",
+            "Limitation": "Cumulative sales are affected by observation coverage, store size, and department composition. They are not equivalent to profitability or productivity."
+        },
+        {
+            "Business_Area": "Department Optimization",
+            "Finding": "Department 92 has the highest observed cumulative sales.",
+            "Recommended_Action": "Prioritize high-sales departments for detailed replenishment and demand planning. Investigate lower-sales departments using their store coverage, seasonality, and sales trends before considering assortment changes.",
+            "Priority": "High",
+            "Evidence": "Department-level cumulative sales and sales shares were calculated from the integrated dataset.",
+            "Limitation": "Sales volume alone does not measure gross margin, contribution, inventory turnover, or profitability."
+        },
+        {
+            "Business_Area": "Anomaly Monitoring",
+            "Finding": "21,602 observations were included in the combined anomaly output.",
+            "Recommended_Action": "Create an exception-review process for unusual store-department-week sales observations. Check promotions, holiday effects, returns, data entry, and operational events before taking corrective action.",
+            "Priority": "Medium",
+            "Evidence": "Phase 13 combined IQR and Isolation Forest anomaly results.",
+            "Limitation": "Anomaly labels have no verified ground truth. An unusual observation is not necessarily an error or fraud. The combined output is the union of two detection methods."
+        },
+        {
+            "Business_Area": "Store Segmentation",
+            "Finding": "Structural clustering identified groups associated with store type, size, and sales scale.",
+            "Recommended_Action": "Use structural segments to organize store comparisons. Benchmark stores against others with similar structural characteristics rather than comparing every store directly.",
+            "Priority": "Medium",
+            "Evidence": "Phase 14 K-Means analysis selected four structural clusters with a silhouette score of approximately 0.5193.",
+            "Limitation": "The clusters strongly reflected existing store types. They should not be interpreted as independently discovered customer or market segments."
+        },
+        {
+            "Business_Area": "Behavioral Segmentation",
+            "Finding": "Behavioral clustering identified differences in sales variability, holiday response, and historical sales trends.",
+            "Recommended_Action": "Use behavioral profiles to identify stores that may need different monitoring and planning approaches. Investigate stable stores, holiday-responsive stores, and stores with declining historical trends separately.",
+            "Priority": "Medium",
+            "Evidence": "Phase 15 identified two behavioral clusters. Phase 16 tested the grouping after removing sales per size.",
+            "Limitation": "The behavioral clusters remain associated with store structure. The sensitivity model produced a small two-store cluster, which requires individual validation."
+        },
+        {
+            "Business_Area": "Promotional Analytics",
+            "Finding": "Markdown variables contain substantial missingness, and some observed values are negative.",
+            "Recommended_Action": "Improve promotion-data completeness and maintain clear definitions for markdown values. Track promotion dates, discount amounts, products, and campaign identifiers to support more reliable promotional evaluation.",
+            "Priority": "Medium",
+            "Evidence": "Phase 1 data validation identified approximately 50% to 64% missing values across markdown variables.",
+            "Limitation": "The available data does not establish the causal effect of markdowns on sales. Missing markdown values must not automatically be interpreted as zero."
+        },
+        {
+            "Business_Area": "Economic Monitoring",
+            "Finding": "The dataset contains CPI and unemployment indicators.",
+            "Recommended_Action": "Use economic indicators as contextual variables in exploratory reporting. Consider further analysis only after establishing appropriate geographic and temporal alignment.",
+            "Priority": "Low",
+            "Evidence": "CPI and unemployment variables are present in the integrated dataset.",
+            "Limitation": "These indicators do not independently establish the effect of economic conditions on store-level sales."
+        },
+        {
+            "Business_Area": "Sales Data Quality",
+            "Finding": "1,285 observations (0.305%) have negative sales.",
+            "Recommended_Action": "Review negative-sales observations separately to distinguish returns, corrections, and possible data-quality issues. Preserve valid negative transactions in reporting.",
+            "Priority": "Medium",
+            "Evidence": "Negative sales observations were counted directly from Weekly_Sales.",
+            "Limitation": "The dataset does not identify the reason for each negative observation."
+        }
+    ],
+    "methodological_limitations": [
+        "Historical sales do not establish future business performance.",
+        "Sales volume is not equivalent to profitability.",
+        "The dataset does not contain inventory-on-hand or stockout records.",
+        "The dataset does not contain gross margin or operating costs.",
+        "Holiday comparisons are observational, not causal.",
+        "Anomaly detection has no verified ground-truth labels.",
+        "Store segmentation is descriptive and based on only 45 stores.",
+        "Markdown missing values must not automatically be treated as zero.",
+        "Forecasting uses rolling one-week-ahead evaluation.",
+        "The test baseline was evaluated earlier in the project; the final model test results should be interpreted with the documented evaluation protocol."
+    ]
+}

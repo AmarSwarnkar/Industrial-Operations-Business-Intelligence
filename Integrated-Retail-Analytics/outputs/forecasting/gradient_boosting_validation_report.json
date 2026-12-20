@@ -1,0 +1,54 @@
+{
+    "model": "HistGradientBoostingRegressor",
+    "forecasting_strategy": "One-week-ahead rolling forecast",
+    "target": "Weekly_Sales",
+    "features": [
+        "Store",
+        "Dept",
+        "Type",
+        "Size",
+        "Year",
+        "Month",
+        "Quarter",
+        "WeekOfYear",
+        "DayOfWeek",
+        "IsHoliday",
+        "Lag_1",
+        "Lag_2",
+        "Lag_4",
+        "Lag_13",
+        "Rolling_Mean_4",
+        "Rolling_Mean_13",
+        "Rolling_Std_4"
+    ],
+    "categorical_features": [
+        "Store",
+        "Dept",
+        "Type"
+    ],
+    "hyperparameters": {
+        "learning_rate": 0.08,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 30,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "random_state": 42
+    },
+    "validation_metrics": {
+        "MAE": 1520.924232420243,
+        "RMSE": 3165.745437204452,
+        "R2": 0.979847610589944,
+        "WAPE_Percent": 9.634495603055964,
+        "Mean_Forecast_Bias": 38.095697793200344,
+        "Observations": 61450
+    },
+    "baseline_comparison": {
+        "Baseline_WAPE": 12.196574734426122,
+        "Gradient_Boosting_WAPE": 9.634495603055964,
+        "Baseline_MAE": 1925.3800956875507,
+        "Gradient_Boosting_MAE": 1520.924232420243,
+        "WAPE_Improvement_Percent": 21.006546404691957,
+        "MAE_Improvement_Percent": 21.006546404691953
+    }
+}

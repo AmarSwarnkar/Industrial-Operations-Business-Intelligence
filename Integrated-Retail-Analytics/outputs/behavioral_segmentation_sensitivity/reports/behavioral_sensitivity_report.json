@@ -1,0 +1,74 @@
+{
+    "analysis": "Behavioral Store Segmentation Sensitivity Analysis",
+    "objective": "Test clustering after excluding Average_Weekly_Sales_Per_Size.",
+    "number_of_stores": 45,
+    "features_used": [
+        "Sales_CV",
+        "Holiday_Sales_Uplift_Pct",
+        "Annualized_Sales_Trend_Pct"
+    ],
+    "excluded_feature": "Average_Weekly_Sales_Per_Size",
+    "cluster_validation": [
+        {
+            "K": 2,
+            "Silhouette_Score": 0.2910960257946209,
+            "Inertia": 91.22639778405382,
+            "Smallest_Cluster_Size": 19,
+            "Largest_Cluster_Size": 26
+        },
+        {
+            "K": 3,
+            "Silhouette_Score": 0.3510932473617648,
+            "Inertia": 67.02368901210728,
+            "Smallest_Cluster_Size": 7,
+            "Largest_Cluster_Size": 30
+        },
+        {
+            "K": 4,
+            "Silhouette_Score": 0.37773484972467714,
+            "Inertia": 51.174783255546956,
+            "Smallest_Cluster_Size": 2,
+            "Largest_Cluster_Size": 30
+        },
+        {
+            "K": 5,
+            "Silhouette_Score": 0.2841652212039297,
+            "Inertia": 40.4821281916918,
+            "Smallest_Cluster_Size": 1,
+            "Largest_Cluster_Size": 20
+        },
+        {
+            "K": 6,
+            "Silhouette_Score": 0.3012428554226289,
+            "Inertia": 34.19212813792667,
+            "Smallest_Cluster_Size": 1,
+            "Largest_Cluster_Size": 17
+        }
+    ],
+    "selected_k": 4,
+    "selected_silhouette_score": 0.37773484972467714,
+    "adjusted_rand_index": 0.5016221053809151,
+    "original_cluster_distribution": {
+        "1": 38,
+        "0": 7
+    },
+    "sensitivity_cluster_distribution": {
+        "3": 30,
+        "0": 7,
+        "1": 6,
+        "2": 2
+    },
+    "interpretation_guidance": {
+        "high_ari": "A high ARI indicates that the store grouping remains similar after removing the excluded feature.",
+        "low_ari": "A low ARI indicates that removing the feature changes the cluster membership substantially.",
+        "silhouette": "Silhouette measures separation in the current feature space and should not be treated as proof of business value."
+    },
+    "limitations": [
+        "Only 45 stores are available.",
+        "The selected K is the best silhouette among K=2 to K=6 only.",
+        "K-Means assumes approximately compact clusters.",
+        "Cluster labels are arbitrary identifiers.",
+        "The analysis does not establish profitability or causality.",
+        "The remaining features may still be associated with store type and size."
+    ]
+}

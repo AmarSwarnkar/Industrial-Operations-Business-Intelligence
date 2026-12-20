@@ -1,0 +1,144 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "model": "Tuned XGBoost Regressor",
+    "analysis_dataset": "Validation",
+    "validation_period": {
+        "start_date": "2012-01-06",
+        "end_date": "2012-05-25",
+        "observations": 61450,
+        "unique_dates": 21
+    },
+    "validation_metrics": {
+        "MAE": 1422.551202041989,
+        "RMSE": 3013.340912579511,
+        "WAPE_Percent": 9.011338638076593,
+        "Mean_Forecast_Bias": 20.407136078448232,
+        "Observations": 61450
+    },
+    "permutation_importance_method": {
+        "scoring": "Negative Mean Absolute Error",
+        "repeats": 3,
+        "interpretation": "Importance represents the increase in validation MAE after randomly permuting one feature. Larger positive values indicate greater predictive contribution. Negative values may indicate noise or sampling variation."
+    },
+    "top_10_builtin_features": [
+        {
+            "Feature": "Lag_1",
+            "Importance": 0.5710444450378418
+        },
+        {
+            "Feature": "Rolling_Mean_4",
+            "Importance": 0.1563120186328888
+        },
+        {
+            "Feature": "Lag_2",
+            "Importance": 0.1483350396156311
+        },
+        {
+            "Feature": "Lag_4",
+            "Importance": 0.023090705275535583
+        },
+        {
+            "Feature": "IsHoliday",
+            "Importance": 0.022474724799394608
+        },
+        {
+            "Feature": "Quarter",
+            "Importance": 0.0144236721098423
+        },
+        {
+            "Feature": "WeekOfYear",
+            "Importance": 0.01364611741155386
+        },
+        {
+            "Feature": "Dept",
+            "Importance": 0.010044047608971596
+        },
+        {
+            "Feature": "Month",
+            "Importance": 0.009558415971696377
+        },
+        {
+            "Feature": "Lag_13",
+            "Importance": 0.006365232169628143
+        }
+    ],
+    "top_10_permutation_features": [
+        {
+            "Feature": "Lag_1",
+            "Importance_Mean": 11084.581501761231,
+            "Importance_Std": 33.78895146746837
+        },
+        {
+            "Feature": "Lag_2",
+            "Importance_Mean": 1944.3713207351718,
+            "Importance_Std": 5.459006901884436
+        },
+        {
+            "Feature": "Rolling_Mean_4",
+            "Importance_Mean": 1909.4938851001834,
+            "Importance_Std": 5.514799837402171
+        },
+        {
+            "Feature": "Lag_4",
+            "Importance_Mean": 717.4014665988125,
+            "Importance_Std": 2.224323515545126
+        },
+        {
+            "Feature": "Lag_13",
+            "Importance_Mean": 574.9866615853056,
+            "Importance_Std": 4.557950697119896
+        },
+        {
+            "Feature": "Rolling_Mean_13",
+            "Importance_Mean": 513.2934738781971,
+            "Importance_Std": 2.892885252059794
+        },
+        {
+            "Feature": "WeekOfYear",
+            "Importance_Mean": 310.2593641201429,
+            "Importance_Std": 4.577941553496217
+        },
+        {
+            "Feature": "Dept",
+            "Importance_Mean": 289.9992345469738,
+            "Importance_Std": 4.083239239021617
+        },
+        {
+            "Feature": "Month",
+            "Importance_Mean": 249.59798112915436,
+            "Importance_Std": 3.3140994728227553
+        },
+        {
+            "Feature": "Rolling_Std_4",
+            "Importance_Mean": 203.80073852971955,
+            "Importance_Std": 1.9544094219787531
+        }
+    ],
+    "feature_group_importance": [
+        {
+            "Feature_Group": "Lag and Rolling Sales",
+            "Total_Permutation_Importance": 16947.929048188624,
+            "Number_of_Features": 7
+        },
+        {
+            "Feature_Group": "Store and Department",
+            "Total_Permutation_Importance": 389.3804011922265,
+            "Number_of_Features": 4
+        },
+        {
+            "Feature_Group": "Calendar",
+            "Total_Permutation_Importance": 587.4771583942305,
+            "Number_of_Features": 6
+        }
+    ],
+    "error_analysis_files": [
+        "store_level_error_analysis.csv",
+        "department_level_error_analysis.csv",
+        "store_type_error_analysis.csv",
+        "holiday_error_analysis.csv",
+        "date_level_error_analysis.csv"
+    ],
+    "charts_generated": 10,
+    "test_set_used": false,
+    "execution_time_seconds": 46.12
+}

@@ -1,0 +1,81 @@
+{
+    "project": "Integrated Retail Analytics for Store Optimization",
+    "forecasting_strategy": "One-week-ahead sales forecasting",
+    "target": "Weekly_Sales",
+    "excluded_rows_without_lag_1": 8778,
+    "chronological_split": {
+        "Train": {
+            "rows": 287196,
+            "unique_dates": 99,
+            "start_date": "2010-02-12",
+            "end_date": "2011-12-30"
+        },
+        "Validation": {
+            "rows": 61450,
+            "unique_dates": 21,
+            "start_date": "2012-01-06",
+            "end_date": "2012-05-25"
+        },
+        "Test": {
+            "rows": 64146,
+            "unique_dates": 22,
+            "start_date": "2012-06-01",
+            "end_date": "2012-10-26"
+        }
+    },
+    "validation": {
+        "dataset_shape": [
+            412792,
+            20
+        ],
+        "target_variable": "Weekly_Sales",
+        "predictor_features": [
+            "Store",
+            "Dept",
+            "Type",
+            "Size",
+            "Year",
+            "Month",
+            "Quarter",
+            "WeekOfYear",
+            "DayOfWeek",
+            "IsHoliday",
+            "Lag_1",
+            "Lag_2",
+            "Lag_4",
+            "Lag_13",
+            "Rolling_Mean_4",
+            "Rolling_Mean_13",
+            "Rolling_Std_4"
+        ],
+        "predictor_count": 17,
+        "missing_target_values": 0,
+        "missing_predictor_values": {
+            "Store": 0,
+            "Dept": 0,
+            "Type": 0,
+            "Size": 0,
+            "Year": 0,
+            "Month": 0,
+            "Quarter": 0,
+            "WeekOfYear": 0,
+            "DayOfWeek": 0,
+            "IsHoliday": 0,
+            "Lag_1": 0,
+            "Lag_2": 5814,
+            "Lag_4": 12487,
+            "Lag_13": 40288,
+            "Rolling_Mean_4": 15022,
+            "Rolling_Mean_13": 47660,
+            "Rolling_Std_4": 15022
+        },
+        "duplicate_rows": 0,
+        "duplicate_business_keys": 0,
+        "date_range": {
+            "start": "2010-02-12",
+            "end": "2012-10-26"
+        },
+        "unique_stores": 45,
+        "unique_departments": 81
+    }
+}

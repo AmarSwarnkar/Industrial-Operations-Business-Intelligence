@@ -300,21 +300,18 @@ st.header("Explore the Dashboard")
 
 st.write(
     """
-    Use the navigation menu to explore the following analytical
-    sections as they are developed:
+    Use the navigation menu in the sidebar to explore the
+    following analytical sections:
 
-    - Executive Overview
-    - Sales Analytics
-    - Holiday Analysis
-    - Forecasting
-    - Anomaly Detection
-    - Store Segmentation
-    - Promotional Analytics
-    - Economic Analysis
-    - Business Recommendations
+    1. Executive Overview
+    2. Forecasting Analysis
+    3. Anomaly Detection
+    4. Store Segmentation
+
+    Each section provides interactive visualizations and
+    analytical insights to support retail performance evaluation.
     """
 )
-
 
 # ============================================================
 # 11. FOOTER

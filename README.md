@@ -112,6 +112,24 @@ Against the project's evaluated baseline, the tuned model reduced MAE by approxi
 
 **Evaluation context:** This is a one-week-ahead rolling forecast. Actual sales from the preceding week are assumed to be available when producing the next week's forecast. These results should not be interpreted as performance for a fixed-origin, multi-week forecast.
 
+## Time-Series Cross-Validation
+
+The repository includes a reproducible **four-fold expanding-window cross-validation** experiment over unique dates inside the training partition. It evaluates all six predefined XGBoost configurations on the same folds and reports fold-level and aggregate MAE, RMSE, R², WAPE, and mean forecast bias.
+
+Run after generating `data/processed/forecast_ready_dataset.parquet`:
+
+```bash
+python python_files/time_series_cross_validation.py
+```
+
+The script writes:
+- `outputs/forecasting/expanding_window_cv_report.json`
+- `outputs/forecasting/expanding_window_cv_fold_results.csv`
+
+All rows from a given week stay in one fold. The CV process uses Train only; it does not overwrite the existing selected model, Validation results, or Test results. The forecast protocol remains one-week-ahead rolling, assuming actual prior-week sales are available before the next forecast. This is not fixed-origin multi-week forecasting. The six candidates are a limited manual comparison, not an exhaustive search.
+
+For the feature, model, metric, split, and limitation rationale, see [Modeling Methodology](docs/Modeling_Methodology.md).
+
 ## Selected Findings
 
 | Analysis | Result |

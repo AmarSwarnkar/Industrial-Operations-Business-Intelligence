@@ -51,7 +51,7 @@ python python_files/time_series_cross_validation.py
 
 The implementation uses four expanding-window folds over unique dates inside Train only. It begins with at least 50% of the Train dates, then evaluates consecutive later date blocks. Every observation from a given date is assigned to the same side of a fold. No random shuffling is used.
 
-Each of the six predefined XGBoost configurations is fitted on each fold's expanding training window. The report includes fold-level MAE, RMSE, R², WAPE, mean forecast bias, observation counts, date boundaries, fit time, and per-configuration mean and sample standard deviation. The primary comparison metric is mean WAPE, with mean MAE as a tie-breaker.
+Each of the six predefined XGBoost configurations is fitted on each fold's expanding training window. The report includes fold-level MAE, RMSE, R², WAPE, mean forecast bias, observation counts, date boundaries, fit time, and per-configuration mean and sample standard deviation. The primary comparison metric is pooled WAPE across all disjoint out-of-fold validation observations, with pooled MAE as a tie-breaker. Fold-level mean and sample standard deviation are reported separately to describe temporal stability; they are not the ranking criterion.
 
 The CV script deliberately does not overwrite the selected model or validation/test artifacts. CV is a robustness check across training-period windows; the existing chronological Validation partition remains a separate model-selection check. The six candidates are a **small, manually specified experiment**, not an exhaustive or randomized search.
 

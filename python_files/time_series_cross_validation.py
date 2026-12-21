@@ -134,6 +134,10 @@ def main() -> None:
 
     folds = build_expanding_date_folds(train_data["Date"])
     records = []
+    pooled_values = {
+        config["name"]: {"actual": [], "predicted": []}
+        for config in CONFIGURATIONS
+    }
     print(
         f"Running {len(CONFIGURATIONS)} configurations across {len(folds)} "
         f"date-grouped expanding folds ({len(train_data):,} train-partition rows)."
@@ -166,6 +170,12 @@ def main() -> None:
             fit_seconds = time.time() - fit_started
             predictions = model.predict(x_validation)
             metrics = calculate_metrics(y_validation, predictions)
+            pooled_values[config["name"]]["actual"].append(
+                y_validation.to_numpy(dtype=np.float64)
+            )
+            pooled_values[config["name"]]["predicted"].append(
+                np.asarray(predictions, dtype=np.float64)
+            )
 
             record = {
                 "configuration": config["name"],
@@ -204,12 +214,18 @@ def main() -> None:
         for metric in metric_names:
             summary[f"{metric}_mean"] = float(group[metric].mean())
             summary[f"{metric}_std"] = float(group[metric].std(ddof=1))
+
+        # Pooled metrics weight each observation once across all disjoint
+        # validation windows; fold means separately describe window stability.
+        actual_all = np.concatenate(pooled_values[config_name]["actual"])
+        predicted_all = np.concatenate(pooled_values[config_name]["predicted"])
+        summary["pooled_metrics"] = calculate_metrics(actual_all, predicted_all)
         summaries.append(summary)
 
     summaries.sort(
         key=lambda row: (
-            row["WAPE_Percent_mean"],
-            row["MAE_mean"],
+            row["pooled_metrics"]["WAPE_Percent"],
+            row["pooled_metrics"]["MAE"],
         )
     )
     report = {
@@ -222,7 +238,8 @@ def main() -> None:
         "minimum_initial_train_fraction": MIN_TRAIN_FRACTION,
         "configuration_count": len(CONFIGURATIONS),
         "model_fit_count": int(len(records)),
-        "selection_metric": "mean WAPE across folds; mean MAE as tie-breaker",
+        "selection_metric": "pooled WAPE across all disjoint CV validation observations; pooled MAE as tie-breaker",
+        "stability_summary": "fold-level metric mean and sample standard deviation are reported alongside pooled metrics",
         "test_set_evaluated": False,
         "validation_partition_evaluated": False,
         "fold_results_csv": str(FOLD_RESULTS_PATH.relative_to(PROJECT_ROOT)),
@@ -230,7 +247,8 @@ def main() -> None:
         "configuration_summary": summaries,
         "fold_details": records,
         "interpretation_note": (
-            "Fold means summarize performance across validation blocks of different sizes. "
+            "Pooled metrics aggregate all out-of-fold predictions so each observation contributes once; "
+            "fold means and standard deviations describe variation across validation windows. "
             "They are not a substitute for the separately held-out validation and test results. "
             "This script does not automatically replace the existing selected model."
         ),

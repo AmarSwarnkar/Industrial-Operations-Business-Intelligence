@@ -116,7 +116,7 @@ Against the project's evaluated baseline, the tuned model reduced MAE by approxi
 
 The repository includes a reproducible **four-fold expanding-window cross-validation** experiment over unique dates inside the training partition. It evaluates all six predefined XGBoost configurations on the same folds and reports fold-level and aggregate MAE, RMSE, R², WAPE, and mean forecast bias.
 
-Run after generating `data/processed/forecast_ready_dataset.parquet`:
+Install the full modeling stack with `pip install -r requirements-full.txt`, then run after generating `data/processed/forecast_ready_dataset.parquet`:
 
 ```bash
 python python_files/time_series_cross_validation.py
@@ -128,7 +128,7 @@ The script writes:
 
 All rows from a given week stay in one fold. The CV process uses Train only; it does not overwrite the existing selected model, Validation results, or Test results. The forecast protocol remains one-week-ahead rolling, assuming actual prior-week sales are available before the next forecast. This is not fixed-origin multi-week forecasting. The six candidates are a limited manual comparison, not an exhaustive search.
 
-For the feature, model, metric, split, and limitation rationale, see [Modeling Methodology](docs/Modeling_Methodology.md).
+Run the fold-construction unit tests with `python -m unittest discover -s tests -v`. These tests validate temporal ordering and expanding-window behavior without fitting the models. For the feature, model, metric, split, and limitation rationale, see [Modeling Methodology](docs/Modeling_Methodology.md).
 
 ## Selected Findings
 

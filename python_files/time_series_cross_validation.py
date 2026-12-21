@@ -27,13 +27,14 @@ import pandas as pd
 import xgboost as xgb
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-from xgboost_hyperparameter_tuning import (
-    CONFIGURATIONS,
-    FEATURES,
-    TARGET,
-    CATEGORICAL_FEATURES,
-    prepare_features,
-)
+try:
+    from .xgboost_hyperparameter_tuning import (
+        CONFIGURATIONS, FEATURES, TARGET, CATEGORICAL_FEATURES, prepare_features
+    )
+except ImportError:  # Support direct execution: python python_files/time_series_cross_validation.py
+    from xgboost_hyperparameter_tuning import (
+        CONFIGURATIONS, FEATURES, TARGET, CATEGORICAL_FEATURES, prepare_features
+    )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = PROJECT_ROOT / "data" / "processed" / "forecast_ready_dataset.parquet"

@@ -256,7 +256,7 @@ def main() -> None:
     with REPORT_PATH.open("w", encoding="utf-8") as file:
         json.dump(report, file, indent=2)
 
-    print("\nCV SUMMARY (sorted by mean WAPE)")
+    print("\nCV SUMMARY (sorted by pooled WAPE)")
     print(pd.DataFrame(summaries).to_string(index=False))
     print(f"\nReport: {REPORT_PATH}")
     print(f"Fold metrics: {FOLD_RESULTS_PATH}")
